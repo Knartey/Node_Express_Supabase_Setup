@@ -1,0 +1,11 @@
+// supabaseClient.js — one shared connection to your Supabase project
+import { createClient } from '@supabase/supabase-js';
+
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseKey = process.env.SUPABASE_SECRET_KEY;
+
+if (!supabaseUrl || !supabaseKey) {
+  throw new Error('Missing SUPABASE_URL or SUPABASE_SECRET_KEY. Check your .env file.');
+}
+
+export const supabase = createClient(supabaseUrl, supabaseKey);
